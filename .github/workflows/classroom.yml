@@ -1,0 +1,47 @@
+name: GitHub Classroom Workflow
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  build:
+    name: Autograding
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v3
+      - uses: actions/setup-python@v4
+        with:
+          python-version: '3.10'
+      
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install requests gensim numpy pandas scipy pytest
+          if [ -f requirements.txt ]; then pip install -r requirements.txt; fi
+      
+      - name: Verify model_ids.json
+        run: |
+          if [ ! -f "model_ids.json" ]; then
+            echo "Error: model_ids.json not found. Please upload your Word2Vec model to the server."
+            exit 1
+          fi
+      
+      - name: Download student models
+        run: |
+          python .github/scripts/download_models.py
+        env:
+          MODEL_SERVER_API_KEY: ${{ secrets.MODEL_SERVER_API_KEY }}
+      
+      - name: Check models
+        run: |
+          ls -la downloaded_models/
+          echo "Model files downloaded:"
+          find downloaded_models -name "*.model" -o -name "*.pkl" | wc -l
+      
+      - name: Autograding
+        uses: education/autograding@v1
+        env:
+          MODEL_SERVER_API_KEY: ${{ secrets.MODEL_SERVER_API_KEY }}

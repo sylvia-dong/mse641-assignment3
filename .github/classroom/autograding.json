@@ -1,0 +1,64 @@
+{
+  "tests": [
+    {
+      "name": "Check models downloaded",
+      "setup": "pip install gensim numpy pandas scipy pytest",
+      "run": "python .github/scripts/test_assignment.py --check-models",
+      "input": "",
+      "output": "",
+      "comparison": "included",
+      "timeout": 15,
+      "points": 25
+    },
+    {
+      "name": "Check code structure",
+      "setup": "",
+      "run": "python .github/scripts/test_assignment.py --check-structure",
+      "input": "",
+      "output": "",
+      "comparison": "included",
+      "timeout": 10,
+      "points": 20
+    },
+    {
+      "name": "Check similarities format",
+      "setup": "",
+      "run": "python .github/scripts/test_assignment.py --check-similarities",
+      "input": "",
+      "output": "",
+      "comparison": "included",
+      "timeout": 10,
+      "points": 20
+    },
+    {
+      "name": "Check analysis file",
+      "setup": "",
+      "run": "python .github/scripts/test_assignment.py --check-analysis",
+      "input": "",
+      "output": "",
+      "comparison": "included",
+      "timeout": 10,
+      "points": 15
+    },
+    {
+      "name": "Check imports",
+      "setup": "",
+      "run": "python .github/scripts/test_assignment.py --check-imports",
+      "input": "",
+      "output": "",
+      "comparison": "included",
+      "timeout": 10,
+      "points": 10
+    },
+    {
+      "name": "Test model functionality",
+      "setup": "",
+      "run": "python .github/scripts/test_assignment.py --test-functionality",
+      "input": "",
+      "output": "",
+      "comparison": "included",
+      "timeout": 30,
+      "points": 10
+    }
+  ]
+}
