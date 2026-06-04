@@ -1,0 +1,42 @@
+Analysis of Word2Vec Similarities - Assignment 3
+
+Student Name: Sylvia Dong
+Student ID: 21227481
+
+=== WORD SIMILARITY RESULTS ===
+
+Words most similar to "good":
+great (0.6762)
+decent (0.6388)
+wonderful (0.6345)
+excellent (0.6104)
+superb (0.6027)
+nice (0.5958)
+practical (0.5803)
+dream (0.5681)
+heavy-duty (0.5605)
+decently (0.5576)
+
+Words most similar to "bad":
+bad. (0.7530)
+fake (0.6578)
+interesting (0.6139)
+awful. (0.6124)
+funny (0.6092)
+bland (0.6060)
+awful (0.6029)
+ridiculous. (0.6021)
+lackluster (0.6009)
+terrible (0.6006)
+
+=== ANALYSIS ===
+
+
+The words most similar to "good" are generally positive in sentiment, 
+such as great, excellent, wonderful, and superb. 
+The words most similar to "bad" are mostly negative, including fake, awful, lackluster, and terrible. 
+This occurs because Word2Vec learns word representations based on the contexts in which words appear. 
+Words that frequently occur in similar contexts tend to have similar vector representations. 
+Positive words often appear in positive reviews, while negative words appear in negative reviews, allowing the model to capture sentiment-related patterns. 
+These results demonstrate that Word2Vec can learn meaningful semantic relationships from large collections of text.
+
